@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Project page for DP-BOA: Dirichlet-Process Birth-or-Assign for On-the-Fly Category Discovery, accepted to ECCV 2026." />
+  <title>DP-BOA | ECCV 2026</title>
+  <style>
+    :root {
+      --text: #1f2933;
+      --muted: #5f6b7a;
+      --bg: #ffffff;
+      --panel: #f7f8fa;
+      --line: #e2e8f0;
+      --accent: #1f4e79;
+      --accent-soft: #edf4fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+    }
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 64px 24px 48px;
+    }
+    .badge {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 52px);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      font-weight: 750;
+    }
+    .subtitle {
+      margin-top: 18px;
+      font-size: 21px;
+      color: var(--muted);
+    }
+    .authors {
+      margin-top: 28px;
+      font-size: 18px;
+    }
+    .authors span { white-space: nowrap; }
+    .affiliation {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .button {
+      display: inline-block;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      background: #fff;
+    }
+    .button.primary {
+      color: #fff;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .button.disabled {
+      color: var(--muted);
+      background: var(--panel);
+      cursor: default;
+    }
+    section { margin-top: 56px; }
+    h2 {
+      margin-bottom: 14px;
+      font-size: 24px;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+    }
+    p {
+      margin: 0 0 14px;
+      font-size: 17px;
+    }
+    .abstract {
+      padding: 24px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+    .note {
+      padding: 18px 20px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 12px;
+      color: var(--text);
+    }
+    .citation {
+      overflow-x: auto;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfbfc;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 14px;
+      white-space: pre;
+    }
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    @media (max-width: 640px) {
+      main { padding-top: 42px; }
+      .buttons { flex-direction: column; }
+      .button { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="badge">ECCV 2026</div>
+      <h1>DP-BOA: Dirichlet-Process Birth-or-Assign for On-the-Fly Category Discovery</h1>
+      <p class="subtitle">A Bayesian posterior-predictive framework for streaming category discovery.</p>
+      <div class="authors">
+        <span>Peiyan Gu</span>, <span>Zixin Teng</span>, <span>Xuming He</span>
+      </div>
+      <div class="affiliation">
+        ShanghaiTech University · Shanghai Engineering Research Center of Intelligent Vision and Imaging
+      </div>
+      <div class="buttons">
+        <a class="button primary" href="#" aria-label="Paper link coming soon">Paper coming soon</a>
+        <a class="button disabled" href="#" aria-label="Supplementary material coming soon">Supplementary coming soon</a>
+        <a class="button disabled" href="#" aria-label="arXiv link coming soon">arXiv coming soon</a>
+        <a class="button disabled" href="#" aria-label="Code coming soon">Code coming soon</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Abstract</h2>
+      <div class="abstract">
+        <p>
+          On-the-fly category discovery requires deciding for each incoming test sample whether to assign it to an existing category or spawn a new one. Existing methods typically implement this decision through matching-based heuristics, such as radius- or hash-based rules. While effective in practice, these methods usually treat category birth implicitly as a fallback when no existing category matches confidently, rather than as an explicit alternative supported by its own statistical evidence. To address this, we propose DP-BOA, a posterior-predictive decision framework based on an online Dirichlet-process Gaussian mixture model with a Normal–Inverse–Wishart prior. During training, we use labeled data to calibrate a shared NIW prior over category Gaussians and warm-start the known-category posteriors. At test time, for each incoming sample, DP-BOA compares the posterior predictive evidence for assignment to existing categories against the evidence for spawning a new category induced by the DP prior, and then updates category statistics online after the decision. The method captures anisotropic category geometry and naturally adapts decision confidence as evidence accumulates. Across standard OCD benchmarks, DP-BOA consistently outperforms strong baselines and delivers particularly strong novel-class discovery performance while maintaining competitive known-class accuracy.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Release Status</h2>
+      <div class="note">
+        Project materials are being prepared and will be released on this page.
+      </div>
+    </section>
+
+    <section>
+      <h2>Citation</h2>
+      <div class="citation">@inproceedings{gu2026dpboa,
+  title     = {DP-BOA: Dirichlet-Process Birth-or-Assign for On-the-Fly Category Discovery},
+  author    = {Gu, Peiyan and Teng, Zixin and He, Xuming},
+  booktitle = {European Conference on Computer Vision},
+  year      = {2026}
+}</div>
+    </section>
+
+    <footer>
+      Last updated: 2026. For questions, please contact the authors.
+    </footer>
+  </main>
+</body>
+</html>
