@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Project page for DP-BOA: Dirichlet-Process Birth-or-Assign for On-the-Fly Category Discovery, accepted to ECCV 2026." />
+  <meta name="description" content="DP-BOA, ECCV 2026: a probabilistic birth-or-assign framework for on-the-fly category discovery. Paper, method, results, code, and citation." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DP-BOA | ECCV 2026" />
+  <meta property="og:description" content="Dirichlet-Process Birth-or-Assign for On-the-Fly Category Discovery. Discover new categories through posterior predictive evidence." />
+  <meta property="og:url" content="https://algpy.me/DP-BOA-pages/" />
+  <meta property="og:image" content="https://algpy.me/DP-BOA-pages/assets/framework.png" />
+  <meta property="og:image:alt" content="Overview of the DP-BOA framework" />
+  <link rel="canonical" href="https://algpy.me/DP-BOA-pages/" />
   <title>DP-BOA | ECCV 2026</title>
   <style>
     :root {
@@ -133,6 +140,23 @@
       .buttons { flex-direction: column; }
       .button { width: 100%; text-align: center; }
     }
+
+    .framework { margin: 0; }
+    .framework img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 16px; }
+    figcaption { margin-top: 12px; color: var(--muted); font-size: 14px; }
+    h3 { margin: 24px 0 10px; font-size: 19px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+    caption { padding: 14px 18px; background: var(--panel); text-align: left; font-weight: 600; }
+    th, td { padding: 10px 18px; text-align: right; border-top: 1px solid var(--line); }
+    th:first-child, td:first-child { text-align: left; }
+    tbody th { font-weight: 400; }
+    .source-note { margin-top: 12px; color: var(--muted); font-size: 14px; }
+    .resource-list { padding-left: 22px; line-height: 1.9; }
+    .citation-copy { margin-bottom: 12px; font: inherit; font-size: 14px; cursor: pointer; }
+    .copy-status { min-height: 24px; margin-top: 8px; color: var(--muted); font-size: 14px; }
+    a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    @media (max-width: 640px) { th, td { padding: 10px 9px; font-size: 13px; } }
   </style>
 </head>
 <body>
@@ -147,21 +171,15 @@
         ShanghaiTech University · Shanghai Engineering Research Center of Intelligent Vision and Imaging
       </div>
       <div class="buttons">
-        <a class="button" 
-           href="http://arxiv.org/abs/2607.13504" 
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="arXiv paper">
-           arXiv
-        </a>
-        <a class="button primary" href="#" aria-label="Paper link coming soon">Paper coming soon</a>
-        <a class="button disabled" href="#" aria-label="Supplementary material coming soon">Supplementary coming soon</a>
-        <a class="button disabled" href="#" aria-label="Code coming soon">Code coming soon</a>
+        <a class="button" href="https://arxiv.org/abs/2607.13504" target="_blank" rel="noopener noreferrer">arXiv</a>
+        <a class="button primary" href="https://arxiv.org/pdf/2607.13504" target="_blank" rel="noopener noreferrer">Paper</a>
+        <a class="button" href="https://arxiv.org/html/2607.13504v1#Pt0.Ax1" target="_blank" rel="noopener noreferrer">Appendix</a>
+        <a class="button" href="https://github.com/algpy/DP-BOA" target="_blank" rel="noopener noreferrer">Code</a>
       </div>
     </header>
 
-    <section>
-      <h2>Abstract</h2>
+    <section id="overview" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
       <div class="abstract">
         <p>
           On-the-fly category discovery requires deciding for each incoming test sample whether to assign it to an existing category or spawn a new one. Existing methods typically implement this decision through matching-based heuristics, such as radius- or hash-based rules. While effective in practice, these methods usually treat category birth implicitly as a fallback when no existing category matches confidently, rather than as an explicit alternative supported by its own statistical evidence. To address this, we propose DP-BOA, a posterior-predictive decision framework based on an online Dirichlet-process Gaussian mixture model with a Normal–Inverse–Wishart prior. During training, we use labeled data to calibrate a shared NIW prior over category Gaussians and warm-start the known-category posteriors. At test time, for each incoming sample, DP-BOA compares the posterior predictive evidence for assignment to existing categories against the evidence for spawning a new category induced by the DP prior, and then updates category statistics online after the decision. The method captures anisotropic category geometry and naturally adapts decision confidence as evidence accumulates. Across standard OCD benchmarks, DP-BOA consistently outperforms strong baselines and delivers particularly strong novel-class discovery performance while maintaining competitive known-class accuracy.
@@ -169,26 +187,111 @@
       </div>
     </section>
 
-    <section>
-      <h2>Release Status</h2>
-      <div class="note">
-        Project materials are being prepared and will be released on this page.
-      </div>
+    <section id="framework" aria-labelledby="framework-title">
+      <h2 id="framework-title">Framework</h2>
+      <figure class="framework">
+        <a href="assets/framework.png" aria-label="View the full-resolution DP-BOA framework figure"><img src="assets/framework.png" width="1746" height="821" alt="DP-BOA framework: labeled data calibrate a shared prior and initialize known categories; each test sample is assigned to an existing category or creates a new category using posterior predictive evidence, followed by an online statistics update." /></a>
+        <figcaption>Labeled data initialize the shared prior and known-category posteriors. During inference, the encoder is frozen; each sample is evaluated against existing categories and the new-category hypothesis, then incorporated into the selected category.</figcaption>
+      </figure>
     </section>
 
-    <section>
-      <h2>Citation</h2>
-      <div class="citation">@inproceedings{gu2026dpboa,
-  title     = {DP-BOA: Dirichlet-Process Birth-or-Assign for On-the-Fly Category Discovery},
-  author    = {Gu, Peiyan and Teng, Zixin and He, Xuming},
-  booktitle = {European Conference on Computer Vision},
-  year      = {2026}
-}</div>
+    <section id="method" aria-labelledby="method-title">
+      <h2 id="method-title">Method</h2>
+      <p><strong>Calibrate the prior.</strong> Use labeled features to estimate a shared Normal–Inverse–Wishart prior by empirical Bayes, then initialize a posterior for each known category.</p>
+      <p><strong>Assign or create.</strong> Compare Student-t predictive evidence for existing categories with the prior predictive evidence for a new category, weighted by the Dirichlet-process category prior.</p>
+      <p><strong>Update online.</strong> Incrementally update the selected category’s count, mean, and scatter. Newly discovered categories become candidates for subsequent observations.</p>
+      <div class="note"><strong>DP-BOA-L.</strong> The Frequent Directions variant represents category covariance with a low-rank component and isotropic residual. It retains the birth-or-assign decision rule while reducing head memory and computation. The implementation includes both full-covariance and FD inference.</div>
     </section>
 
-    <footer>
-      Last updated: 2026. For questions, please contact the authors.
-    </footer>
+    <section id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Results</h2>
+      <p>The paper evaluates two generic and eight fine-grained datasets using a DINO ViT-B/16 backbone. DP-BOA achieves the highest All accuracy among the compared methods on <strong>8 of 10 datasets</strong>. Novel accuracy improves by <strong>10.7 percentage points on CUB</strong> over Sync and <strong>14.0 points on Mollusca</strong> over DiffGRE.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="DP-BOA benchmark results">
+          <table>
+            <caption>DP-BOA clustering accuracy (%)</caption>
+            <thead><tr><th scope="col">Dataset</th><th scope="col">All</th><th scope="col">Known</th><th scope="col">Novel</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Animalia</th><td>50.7</td><td>67.6</td><td>43.7</td></tr>
+              <tr><th scope="row">Arachnida</th><td>50.6</td><td>53.4</td><td>49.4</td></tr>
+              <tr><th scope="row">CIFAR-100</th><td>60.7</td><td>75.0</td><td>32.0</td></tr>
+              <tr><th scope="row">CUB-200-2011</th><td>53.4</td><td>57.2</td><td>51.6</td></tr>
+              <tr><th scope="row">Fungi</th><td>51.8</td><td>65.0</td><td>46.0</td></tr>
+              <tr><th scope="row">Herbarium19</th><td>30.2</td><td>46.4</td><td>21.5</td></tr>
+              <tr><th scope="row">ImageNet-100</th><td>33.8</td><td>75.8</td><td>12.7</td></tr>
+              <tr><th scope="row">Mollusca</th><td>48.9</td><td>53.9</td><td>46.3</td></tr>
+              <tr><th scope="row">Oxford-IIIT Pet</th><td>59.0</td><td>63.6</td><td>56.6</td></tr>
+              <tr><th scope="row">Stanford Cars</th><td>32.4</td><td>58.8</td><td>19.7</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <p class="source-note">Reported results from <a href="https://arxiv.org/html/2607.13504v1#S4.T1">Table 1</a> and <a href="https://arxiv.org/html/2607.13504v1#S4.T2">Table 2</a>, averaged over three runs. Accuracy uses a one-to-one Hungarian assignment. All, Known, and Novel refer to the full stream, known categories, and novel categories. See the paper for the complete protocol, baselines, and standard deviations.</p>
+    </section>
+
+    <section id="efficiency" aria-labelledby="efficiency-title">
+      <h2 id="efficiency-title">Frequent Directions variant</h2>
+      <p>On CUB, DP-BOA-L reduces the reported head memory from 619.2 MB to 51.0 MB, while All accuracy changes from 53.4% to 52.2%.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="CUB efficiency comparison">
+          <table>
+            <caption>CUB-200-2011 · full covariance and FD comparison</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">All (%)</th><th scope="col">Head memory (MB)</th><th scope="col">Maximum latency (ms/sample)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">DP-BOA</th><td>53.4</td><td>619.2</td><td>81.7</td></tr>
+              <tr><th scope="row">DP-BOA-L</th><td>52.2</td><td>51.0</td><td>50.3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      <p class="source-note">Reported in <a href="https://arxiv.org/html/2607.13504v1#S4.T6">Table 6</a> on an NVIDIA TITAN RTX. Memory is for the discovery head, excluding the shared backbone; latency is the maximum per sample. See <a href="https://arxiv.org/html/2607.13504v1#Pt0.A11.SS2">Appendix K.2</a> for the FD formulation and experiment settings.</p>
+    </section>
+
+    <section id="resources" aria-labelledby="resources-title">
+      <h2 id="resources-title">Resources</h2>
+      <ul class="resource-list">
+        <li><a href="https://arxiv.org/pdf/2607.13504">Paper PDF</a> — the method, experiments, and appendices.</li>
+        <li><a href="https://arxiv.org/html/2607.13504v1#Pt0.Ax1">Appendix</a> — derivations, pseudocode, implementation details, and additional analyses.</li>
+        <li><a href="https://arxiv.org/abs/2607.13504">arXiv record</a> — abstract, version history, and full text.</li>
+        <li><a href="https://github.com/algpy/DP-BOA">Code and setup</a> — supervised pretraining, full-covariance and FD inference, dataset presets, and complete experiment environment records.</li>
+      </ul>
+    </section>
+
+    <section id="citation" aria-labelledby="citation-title">
+      <h2 id="citation-title">Citation</h2>
+      <button class="button citation-copy" id="copy-citation" type="button">Copy BibTeX</button>
+      <pre class="citation" tabindex="0" aria-label="BibTeX citation"><code id="bibtex">@inproceedings{gu2026dp,
+  title={DP-BOA: Dirichlet-Process Birth-or-Assign for On-the-Fly Category Discovery},
+  author={Gu, Peiyan and Teng, Zixin and He, Xuming},
+  booktitle={European Conference on Computer Vision},
+  pages={261--280},
+  year={2026},
+  organization={Springer}
+}</code></pre>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <footer>DP-BOA · ECCV 2026 · <a href="https://arxiv.org/abs/2607.13504">Paper</a> · <a href="https://github.com/algpy/DP-BOA">Code</a></footer>
   </main>
+  <script>
+    const copyButton = document.getElementById('copy-citation');
+    const citation = document.getElementById('bibtex');
+    const status = document.getElementById('copy-status');
+    copyButton.addEventListener('click', async () => {
+      try {
+        if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(citation.textContent);
+        status.textContent = 'BibTeX copied to clipboard.';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(citation);
+        const selection = window.getSelection();
+        if (selection) {
+          selection.removeAllRanges();
+          selection.addRange(range);
+          citation.parentElement.focus();
+          status.textContent = 'Citation selected. Press Ctrl+C or ⌘C to copy.';
+        } else {
+          status.textContent = 'Select the citation above and copy it with your device’s copy command.';
+        }
+      }
+    });
+  </script>
 </body>
 </html>
