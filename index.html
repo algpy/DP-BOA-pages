@@ -200,7 +200,6 @@
       <p><strong>Calibrate the prior.</strong> Use labeled features to estimate a shared Normal–Inverse–Wishart prior by empirical Bayes, then initialize a posterior for each known category.</p>
       <p><strong>Assign or create.</strong> Compare Student-t predictive evidence for existing categories with the prior predictive evidence for a new category, weighted by the Dirichlet-process category prior.</p>
       <p><strong>Update online.</strong> Incrementally update the selected category’s count, mean, and scatter. Newly discovered categories become candidates for subsequent observations.</p>
-      <div class="note"><strong>DP-BOA-L.</strong> The Frequent Directions variant represents category covariance with a low-rank component and isotropic residual. It retains the birth-or-assign decision rule while reducing head memory and computation. The implementation includes both full-covariance and FD inference.</div>
     </section>
 
     <section id="results" aria-labelledby="results-title">
