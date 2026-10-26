@@ -205,7 +205,6 @@
 
     <section id="results" aria-labelledby="results-title">
       <h2 id="results-title">Results</h2>
-      <p>The paper evaluates two generic and eight fine-grained datasets using a DINO ViT-B/16 backbone. DP-BOA achieves the highest All accuracy among the compared methods on <strong>8 of 10 datasets</strong>. Novel accuracy improves by <strong>10.7 percentage points on CUB</strong> over Sync and <strong>14.0 points on Mollusca</strong> over DiffGRE.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="DP-BOA benchmark results">
           <table>
             <caption>DP-BOA clustering accuracy (%)</caption>
@@ -224,33 +223,6 @@
             </tbody>
           </table>
         </div>
-      <p class="source-note">Reported results from <a href="https://arxiv.org/html/2607.13504v1#S4.T1">Table 1</a> and <a href="https://arxiv.org/html/2607.13504v1#S4.T2">Table 2</a>, averaged over three runs. Accuracy uses a one-to-one Hungarian assignment. All, Known, and Novel refer to the full stream, known categories, and novel categories. See the paper for the complete protocol, baselines, and standard deviations.</p>
-    </section>
-
-    <section id="efficiency" aria-labelledby="efficiency-title">
-      <h2 id="efficiency-title">Frequent Directions variant</h2>
-      <p>On CUB, DP-BOA-L reduces the reported head memory from 619.2 MB to 51.0 MB, while All accuracy changes from 53.4% to 52.2%.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="CUB efficiency comparison">
-          <table>
-            <caption>CUB-200-2011 · full covariance and FD comparison</caption>
-            <thead><tr><th scope="col">Method</th><th scope="col">All (%)</th><th scope="col">Head memory (MB)</th><th scope="col">Maximum latency (ms/sample)</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">DP-BOA</th><td>53.4</td><td>619.2</td><td>81.7</td></tr>
-              <tr><th scope="row">DP-BOA-L</th><td>52.2</td><td>51.0</td><td>50.3</td></tr>
-            </tbody>
-          </table>
-        </div>
-      <p class="source-note">Reported in <a href="https://arxiv.org/html/2607.13504v1#S4.T6">Table 6</a> on an NVIDIA TITAN RTX. Memory is for the discovery head, excluding the shared backbone; latency is the maximum per sample. See <a href="https://arxiv.org/html/2607.13504v1#Pt0.A11.SS2">Appendix K.2</a> for the FD formulation and experiment settings.</p>
-    </section>
-
-    <section id="resources" aria-labelledby="resources-title">
-      <h2 id="resources-title">Resources</h2>
-      <ul class="resource-list">
-        <li><a href="https://arxiv.org/pdf/2607.13504">Paper PDF</a> — the method, experiments, and appendices.</li>
-        <li><a href="https://arxiv.org/html/2607.13504v1#Pt0.Ax1">Appendix</a> — derivations, pseudocode, implementation details, and additional analyses.</li>
-        <li><a href="https://arxiv.org/abs/2607.13504">arXiv record</a> — abstract, version history, and full text.</li>
-        <li><a href="https://github.com/algpy/DP-BOA">Code and setup</a> — supervised pretraining, full-covariance and FD inference, dataset presets, and complete experiment environment records.</li>
-      </ul>
     </section>
 
     <section id="citation" aria-labelledby="citation-title">
